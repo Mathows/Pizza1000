@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Pizza1000 · Pizzaria artesanal na Vila Brasa, São Paulo</title>
+  <meta name="description" content="Massa de fermentação natural de 48 horas, forno a lenha a 450 °C e reserva de mesas por ambiente na Vila Brasa, São Paulo. Marca fictícia de demonstração.">
+  <meta property="og:title" content="Pizza1000 · Forno a lenha na Vila Brasa">
+  <meta property="og:description" content="Do fogo vivo direto para a sua mesa. Escolha sua mesa no salão e explore o cardápio artesanal.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Pizza1000, início">
+    <span class="marca-texto">Pizza<span class="num">1000</span></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Navegação principal">
+    <a href="#forno">O forno</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="admin.html">Painel</a>
+  </nav>
+  <a href="reservas.html" class="botao botao--topo">Reservar mesa</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+
+  <section id="inicio" class="cine" style="--altura: 460svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+      <div class="cine-progresso" aria-hidden="true"></div>
+
+      <div class="momento momento--primeiro ativo" data-de="0" data-ate="0.24" data-lado="esquerda">
+        <h1>Forno a lenha na Vila Brasa</h1>
+        <p class="apoio">Do fogo vivo direto para a sua mesa, com massa de 48 horas</p>
+        <div class="acoes">
+          <a href="reservas.html" class="botao">Reservar mesa</a>
+          <a href="#cardapio" class="botao botao--secundario">Explorar o cardápio</a>
+        </div>
+      </div>
+
+      <div class="momento" data-de="0.30" data-ate="0.54" data-lado="esquerda">
+        <p class="destaque">450 °C de lenha e pedra</p>
+        <p class="apoio">Em poucos instantes a borda abre bolhas leves e carameliza sem queimar o miolo</p>
+      </div>
+
+      <div class="momento momento--direita" data-de="0.62" data-ate="0.78" data-lado="direita">
+        <p class="destaque">Finalizada fora da chama</p>
+        <p class="apoio">Manjericão fresco e azeite extravirgem preservam o aroma no instante antes do serviço</p>
+      </div>
+
+      <div class="momento" data-de="0.84" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Sua mesa espera por você</p>
+        <p class="apoio">Escolha o ambiente perto do forno, no salão principal ou na varanda</p>
+        <div class="acoes">
+          <a href="reservas.html" class="botao">Reservar mesa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="frase" aria-label="Proposta da casa">
+    <div class="contem" data-revelar>
+      <p class="frase-grande">Massa de 48 horas aberta na mão. <span class="tom">Calor constante, ingredientes inteiros e mesa sem pressa.</span></p>
+      <p class="frase-apoio">Atendemos de terça a domingo na Vila Brasa, em São Paulo, com salão acolhedor e reserva de mesa por ambiente.</p>
+    </div>
+  </section>
+
+  <section id="forno" class="secao dupla" data-secao="dupla">
+    <div class="contem dupla-grade">
+      <figure class="dupla-foto" data-revelar>
+        <img src="assets/img/forno-lenha.webp" alt="Pizza assando dentro do forno a lenha de tijolos com chamas vivas" loading="lazy">
+      </figure>
+      <div data-revelar>
+        <h2>O forno e a massa</h2>
+        <p>Cada disco descansa por 48 horas em câmara fria controlada antes de ir para a pá de madeira. Aberta na hora, sem rolo, a massa entra no lastro de pedra a 450 °C e sai com borda leve e centro suculento.</p>
+        <dl class="fatos">
+          <dt>Fermentação</dt><dd>48h de fermentação natural</dd>
+          <dt>Forno</dt><dd>Lenha selecionada a 450 °C</dd>
+          <dt>Abertura</dt><dd>Massa aberta na hora</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="cardapio" class="secao" data-secao="lista">
+    <div class="contem lista-grade">
+      <div class="lista-cabeca" data-revelar>
+        <h2>O cardápio da fornalha</h2>
+        <p>Três tamanhos para compartilhar na mesa: pequena, média (+ R$ 15) e grande (+ R$ 25).</p>
+        <div class="cardapio-controles">
+          <div class="campo">
+            <label for="busca-sabor">Buscar por sabor ou ingrediente</label>
+            <input id="busca-sabor" type="search" placeholder="Ex.: marguerita, cogumelos, calabresa" data-cardapio-busca>
+          </div>
+          <div class="filtro-grupo" role="group" aria-label="Filtrar categoria">
+            <button type="button" class="filtro-btn" data-filtro-categoria="Todas" aria-pressed="true">Todas</button>
+            <button type="button" class="filtro-btn" data-filtro-categoria="Clássicas" aria-pressed="false">Clássicas</button>
+            <button type="button" class="filtro-btn" data-filtro-categoria="Autorais" aria-pressed="false">Autorais</button>
+          </div>
+          <div class="filtro-grupo" role="group" aria-label="Tamanho exibido">
+            <button type="button" class="filtro-btn" data-filtro-tamanho="pequena" aria-pressed="true">Pequena</button>
+            <button type="button" class="filtro-btn" data-filtro-tamanho="media" aria-pressed="false">Média</button>
+            <button type="button" class="filtro-btn" data-filtro-tamanho="grande" aria-pressed="false">Grande</button>
+          </div>
+          <p class="preco-nota" data-cardapio-contador>7 sabores no cardápio</p>
+        </div>
+      </div>
+
+      <div data-revelar>
+        <ul class="itens" data-cardapio-lista>
+          <li class="item">
+            <a class="item-foto" href="detalhes.html?id=1"><img src="assets/img/pizzas/marguerita-fornalha.webp" alt="Pizza Marguerita da Fornalha" loading="lazy"></a>
+            <div class="item-corpo">
+              <h3><a href="detalhes.html?id=1">Marguerita da Fornalha</a></h3>
+              <p>Tomates pelados italianos, fior di latte fresca, manjericão e azeite extravirgem.</p>
+              <div class="item-links"><a class="link" href="detalhes.html?id=1">Ver detalhes</a></div>
+            </div>
+            <div class="item-meta"><span class="preco">R$ 58,00</span><span class="preco-nota">Pequena</span></div>
+          </li>
+          <li class="item">
+            <a class="item-foto" href="detalhes.html?id=2"><img src="assets/img/pizzas/tomate-manjericao.webp" alt="Pizza Marinara de Alho Assado" loading="lazy"></a>
+            <div class="item-corpo">
+              <h3><a href="detalhes.html?id=2">Marinara de Alho Assado</a></h3>
+              <p>Tomates San Marzano britados na mão, alho confitado na lenha e manjericão.</p>
+              <div class="item-links"><a class="link" href="detalhes.html?id=2">Ver detalhes</a></div>
+            </div>
+            <div class="item-meta"><span class="preco">R$ 54,00</span><span class="preco-nota">Pequena</span></div>
+          </li>
+          <li class="item">
+            <a class="item-foto" href="detalhes.html?id=4"><img src="assets/img/pizzas/portuguesa-forno.webp" alt="Pizza Portuguesa de Forno" loading="lazy"></a>
+            <div class="item-corpo">
+              <h3><a href="detalhes.html?id=4">Portuguesa de Forno</a></h3>
+              <p>Presunto artesanal, ovos caipiras, cebola, ervilhas, azeitonas pretas e muçarela.</p>
+              <div class="item-links"><a class="link" href="detalhes.html?id=4">Ver detalhes</a></div>
+            </div>
+            <div class="item-meta"><span class="preco">R$ 66,00</span><span class="preco-nota">Pequena</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <figure class="foto-cheia" data-secao="foto">
+    <img src="assets/img/finalizacao-manjericao.webp" alt="Folhas de manjericão fresco e fio de azeite sobre a pizza recém-saída do forno a lenha" loading="lazy">
+  </figure>
+
+  <section class="secao" data-secao="depoimentos" aria-label="Depoimentos ilustrativos">
+    <div class="contem" data-revelar>
+      <h2>Quem já sentou à mesa</h2>
+      <div class="depoimentos-grade">
+        <figure class="depoimento">
+          <blockquote>A borda leve e o calor do salão perto do forno valem cada minuto da noite.</blockquote>
+          <figcaption>Lucas M.</figcaption>
+        </figure>
+        <figure class="depoimento">
+          <blockquote>Escolher a mesa na varanda pelo site antes de sair de casa facilitou nosso jantar.</blockquote>
+          <figcaption>Camila R.</figcaption>
+        </figure>
+        <figure class="depoimento">
+          <blockquote>A Marinara de alho assado saiu borbulhando e virou pedido fixo de sexta.</blockquote>
+          <figcaption>Rafael S.</figcaption>
+        </figure>
+      </div>
+      <p class="nota-ilustrativa">Depoimentos ilustrativos criados para esta demonstração.</p>
+    </div>
+  </section>
+
+  <section id="visita" class="secao" data-secao="visita">
+    <div class="contem visita-grade">
+      <div class="visita-dados" data-revelar>
+        <h2>Horários e endereço</h2>
+        <p>Forno a lenha a 450 °C na Vila Brasa. Escolha sua data, horário e mesa disponível no mapa do salão.</p>
+        <dl class="fatos">
+          <dt>Endereço</dt><dd>Rua da Fornalha Antiga, 1000 — Vila Brasa, São Paulo – SP, CEP 00000-000</dd>
+          <dt>Terça a quinta</dt><dd>18h às 23h</dd>
+          <dt>Sexta a domingo</dt><dd>18h às 00h</dd>
+          <dt>Segunda</dt><dd>Fechado</dd>
+          <dt>Reservas</dt><dd>18h30, 19h30, 20h30 e 21h30</dd>
+        </dl>
+        <div class="mapa-estilizado" aria-label="Referência ilustrativa do endereço na Vila Brasa">
+          <span class="mapa-estilizado-ponto">Pizza1000 · Vila Brasa</span>
+          <div class="mapa-estilizado-linhas">
+            <span>Rua da Fornalha Antiga</span>
+            <span>Núm. 1000</span>
+            <span>São Paulo – SP</span>
+          </div>
+          <span style="font-size:13px;color:var(--texto-3);">Endereço fictício para portfólio (sem mapa externo incorporado).</span>
+        </div>
+      </div>
+
+      <form class="form reserva-rapida" data-revelar>
+        <h3>Consultar mesas livres</h3>
+        <div class="campo campo--inteiro">
+          <label for="home-data">Data da visita</label>
+          <input id="home-data" name="data" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="home-horario">Horário</label>
+          <select id="home-horario" name="horario">
+            <option value="18:30">18h30</option>
+            <option value="19:30" selected>19h30</option>
+            <option value="20:30">20h30</option>
+            <option value="21:30">21h30</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="home-pessoas">Pessoas</label>
+          <select id="home-pessoas" name="pessoas">
+            <option value="2" selected>2 pessoas</option>
+            <option value="3">3 pessoas</option>
+            <option value="4">4 pessoas</option>
+            <option value="5">5 pessoas</option>
+            <option value="6">6 pessoas</option>
+          </select>
+        </div>
+        <button type="submit" class="botao campo--inteiro">Ver mesas disponíveis</button>
+        <p class="form-status campo--inteiro">Escolha sua mesa no próximo passo entre Perto do Forno, Salão Principal e Varanda.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <p class="rodape-marca">Pizza<span class="num">1000</span></p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Endereço</p>
+        <p>Rua da Fornalha Antiga, 1000</p>
+        <p>Vila Brasa, São Paulo – SP</p>
+        <p>CEP 00000-000</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Horários</p>
+        <p>Ter a qui, 18h às 23h</p>
+        <p>Sex a dom, 18h às 00h</p>
+        <p>Segunda: fechado</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p><a data-whats href="https://wa.me/5511900000000">WhatsApp (11) 90000-0000</a></p>
+        <p><a href="mailto:contato@pizza1000.example.com">contato@pizza1000.example.com</a></p>
+        <p><a href="#">Instagram @pizza1000.demo</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Acesso rápido</p>
+        <p><a href="reservas.html">Reservar mesa</a></p>
+        <p><a href="admin.html">Painel administrativo</a></p>
+        <p><a href="#">Delivery (ilustrativo)</a></p>
+      </div>
+    </div>
+    <p class="rodape-aviso">Pizza1000 é uma marca fictícia criada exclusivamente para fins de demonstração. © <span data-ano>2026</span></p>
+  </div>
+</footer>
+
+<a class="whats" data-whats target="_blank" rel="noopener" aria-label="Conversar no WhatsApp ilustrativo" href="https://wa.me/5511900000000">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<dialog class="modal-pizza" id="modal-detalhe-pizza" aria-labelledby="modal-pizza-titulo">
+  <div class="modal-pizza-conteudo">
+    <figure class="modal-pizza-foto">
+      <img data-modal-img src="assets/img/pizzas/marguerita-fornalha.webp" alt="">
+    </figure>
+    <div class="modal-pizza-corpo">
+      <button type="button" class="modal-fechar" data-modal-fechar>Fechar</button>
+      <p class="detalhes-categoria" style="margin:0;" data-modal-cat>Clássicas</p>
+      <h3 id="modal-pizza-titulo" style="margin:0;" data-modal-titulo>Marguerita da Fornalha</h3>
+      <p style="margin:0;font-size:15px;" data-modal-desc></p>
+      <dl class="fatos" style="margin-top:4px;">
+        <dt>Pequena</dt><dd data-modal-p>R$ 58,00</dd>
+        <dt>Média (+ R$ 15)</dt><dd data-modal-m>R$ 73,00</dd>
+        <dt>Grande (+ R$ 25)</dt><dd data-modal-g>R$ 83,00</dd>
+      </dl>
+      <div class="acoes">
+        <a class="botao" data-modal-link href="detalhes.html?id=1">Abrir ficha completa</a>
+        <a class="botao botao--secundario" href="reservas.html">Reservar mesa</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="js/api.js"></script>
+<script src="app.js"></script>
+<script src="seletores.js"></script>
+<script src="js/cardapio.js"></script>
+</body>
+</html>

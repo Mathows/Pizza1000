@@ -1,0 +1,88 @@
+{
+  "nome": "Pizza1000",
+  "slug": "pizza1000",
+  "marca_ficticia": true,
+  "negocio": "Pizzaria artesanal fictícia especializada em forno a lenha (450 °C), massa de fermentação natural de 48h e reserva de mesas por ambiente, na Vila Brasa, São Paulo – SP",
+  "publico": "Casais, amigos e famílias que buscam uma experiência gastronômica artesanal e sem pressa",
+  "acao": "reservar",
+  "identidade": {
+    "cores": {
+      "fundo": "#0b0b0c",
+      "superficie": "#141416",
+      "texto": "#f5f2eb",
+      "texto_secundario": "#a39e93",
+      "acento": "#d4a359",
+      "acento_hover": "#e6b86a"
+    },
+    "fontes": {
+      "titulo": "Cormorant Garamond",
+      "texto": "Plus Jakarta Sans"
+    },
+    "clima": ["quente", "artesanal", "cinematográfico"],
+    "tema": "escuro"
+  },
+  "logo": "",
+  "material_real": {
+    "fotos_proprias": "wwwroot/imagem/ + quadros do vídeo + 3 fotos conceituais geradas para demonstração",
+    "cardapio": "7 sabores mock em js/api.js prontos para integração com GET /api/pizzas",
+    "precos": {
+      "Marguerita da Fornalha": 58,
+      "Marinara de Alho Assado": 54,
+      "Calabresa Curada e Cebola Roxa": 64,
+      "Portuguesa de Forno": 66,
+      "Frango Assado com Catupiry": 64,
+      "Cogumelos na Brasa": 72,
+      "Quatro Queijos Artesanais": 74,
+      "acrescimo_media": 15,
+      "acrescimo_grande": 25
+    },
+    "horarios": "Terça a quinta, 18h às 23h | Sexta a domingo, 18h às 00h | Segunda: fechado",
+    "horarios_reserva": ["18:30", "19:30", "20:30", "21:30"],
+    "endereco": "Rua da Fornalha Antiga, 1000 — Vila Brasa, São Paulo – SP, CEP 00000-000",
+    "numeros_reais": ["48h de fermentação natural", "450 °C", "12 mesas em 3 ambientes", "4 fatias", "6 fatias", "8 fatias", "1000"]
+  },
+  "copy": {
+    "frase_abertura": "Do fogo vivo direto para a sua mesa.",
+    "diferenciais": [
+      "48h de fermentação natural",
+      "Forno a lenha a 450 °C",
+      "Massa aberta na hora",
+      "Reserva de mesas por ambiente"
+    ],
+    "textos_prontos": "Pizza1000 é uma marca fictícia criada exclusivamente para fins de demonstração.",
+    "depoimentos_reais": [
+      { "autor": "Lucas M.", "texto": "A borda leve e o calor do salão perto do forno valem cada minuto da noite.", "ilustrativo": true },
+      { "autor": "Camila R.", "texto": "Escolher a mesa na varanda pelo site antes de sair de casa facilitou nosso jantar.", "ilustrativo": true },
+      { "autor": "Rafael S.", "texto": "A Marinara de alho assado saiu borbulhando e virou pedido fixo de sexta.", "ilustrativo": true }
+    ]
+  },
+  "referencias": ["Sites editoriais de restaurantes autorais"],
+  "whatsapp": {
+    "numero": "5511900000000",
+    "mensagem": "Olá, Pizza1000! Vim pelo site e gostaria de mais informações."
+  },
+  "email_contato": "contato@pizza1000.example.com",
+  "secoes": [
+    "frase",
+    "dupla: O forno e a massa",
+    "lista: O cardápio da fornalha",
+    "foto-cheia: Finalização com manjericão",
+    "depoimentos: Quem já sentou à mesa (ilustrativos)",
+    "visita: Horários, endereço e consulta rápida de mesas"
+  ],
+  "direcao": {
+    "negocio": "Pizzaria artesanal fictícia em forno a lenha na Vila Brasa, São Paulo",
+    "acao": "Reservar mesa online escolhendo ambiente e horário",
+    "carater": "Quente, artesanal, cinematográfico",
+    "mundo": "Tijolo refratário, brasa, farinha, madeira escura e luz âmbar de salão noturno",
+    "momento": "Filme contínuo controlado pelo scroll (forno à mesa com letreiro Pizza1000) e mapa interativo de mesas",
+    "assinatura": "Forno a lenha a 450 °C e numeração 1000 em dourado âmbar"
+  },
+  "conceito": "Pizza entra no forno a lenha → assa a 450 °C → recebe manjericão e azeite → chega à mesa com o letreiro Pizza1000 aceso.",
+  "midia": {
+    "video": "pronto",
+    "video_arquivo": "assets/videos/abertura-pizza1000.mp4",
+    "fotos": ["do-video", "proprias", "geradas-demo"],
+    "fotos_pasta": "assets/img/"
+  }
+}

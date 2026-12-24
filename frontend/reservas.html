@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Reservar mesa · Pizza1000</title>
+  <meta name="description" content="Consulte mesas disponíveis por ambiente, horário e número de pessoas na Pizza1000.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo rolou">
+  <a href="index.html" class="marca" aria-label="Pizza1000, início">
+    <span class="marca-texto">Pizza<span class="num">1000</span></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Navegação principal">
+    <a href="index.html#forno">O forno</a>
+    <a href="index.html#cardapio">Cardápio</a>
+    <a href="admin.html">Painel</a>
+  </nav>
+  <a href="reservas.html" class="botao botao--topo" aria-current="page">Reservar mesa</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+  <section class="pagina-topo">
+    <div class="contem pagina-topo-linha">
+      <div>
+        <h1>Escolha sua mesa</h1>
+        <p>Filtre por data, horário e pessoas para ver as mesas livres em Perto do Forno, Salão Principal e Varanda.</p>
+      </div>
+      <p class="preco-nota" data-mesas-contagem>Consultando disponibilidade</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="contem">
+
+      <div class="filtros-reserva" role="region" aria-label="Filtros da reserva">
+        <div class="campo">
+          <label for="res-data">Data</label>
+          <input id="res-data" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="res-horario">Horário</label>
+          <select id="res-horario">
+            <option value="18:30">18h30</option>
+            <option value="19:30" selected>19h30</option>
+            <option value="20:30">20h30</option>
+            <option value="21:30">21h30</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="res-pessoas">Número de pessoas</label>
+          <select id="res-pessoas">
+            <option value="1">1 pessoa</option>
+            <option value="2" selected>2 pessoas</option>
+            <option value="3">3 pessoas</option>
+            <option value="4">4 pessoas</option>
+            <option value="5">5 pessoas</option>
+            <option value="6">6 pessoas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="alerta-fechado" data-alerta-segunda hidden role="alert">
+        A Pizza1000 fecha às segundas-feiras. Escolha uma data entre terça e domingo.
+      </div>
+
+      <div class="reserva-layout">
+        <div>
+          <div class="legenda-mesas" aria-label="Legenda de status">
+            <span class="legenda-item"><span class="legenda-amostra legenda-amostra--livre" aria-hidden="true"></span>Disponível</span>
+            <span class="legenda-item"><span class="legenda-amostra legenda-amostra--selecionada" aria-hidden="true"></span>Selecionada</span>
+            <span class="legenda-item"><span class="legenda-amostra legenda-amostra--ocupada" aria-hidden="true"></span>Ocupada ou menor que o grupo</span>
+          </div>
+
+          <div class="ambientes-tabs" role="group" aria-label="Filtrar ambiente">
+            <button type="button" class="filtro-btn" data-filtro-ambiente="Todos" aria-pressed="true">Todos os ambientes</button>
+            <button type="button" class="filtro-btn" data-filtro-ambiente="Perto do Forno" aria-pressed="false">Perto do Forno</button>
+            <button type="button" class="filtro-btn" data-filtro-ambiente="Salão Principal" aria-pressed="false">Salão Principal</button>
+            <button type="button" class="filtro-btn" data-filtro-ambiente="Varanda" aria-pressed="false">Varanda</button>
+          </div>
+
+          <div class="planta-salao" data-planta-mesas></div>
+        </div>
+
+        <aside class="reserva-painel">
+          <form class="reserva-form" novalidate>
+            <h3>Confirmar reserva</h3>
+            <div class="resumo-selecao" data-resumo-mesa>
+              Selecione uma mesa disponível no mapa.
+            </div>
+            <div class="campo campo--inteiro">
+              <label for="res-nome">Nome completo</label>
+              <input id="res-nome" name="clienteNome" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="res-tel">Telefone</label>
+              <input id="res-tel" name="clienteTelefone" type="tel" autocomplete="tel" placeholder="(11) 90000-0000" required>
+            </div>
+            <div class="campo">
+              <label for="res-email">E-mail</label>
+              <input id="res-email" name="clienteEmail" type="email" autocomplete="email" placeholder="voce@example.com" required>
+            </div>
+            <div class="campo campo--inteiro">
+              <label for="res-obs">Observações (opcional)</label>
+              <textarea id="res-obs" name="observacoes" rows="3" placeholder="Ex.: aniversário, cadeirão infantil"></textarea>
+            </div>
+            <button type="submit" class="botao campo--inteiro" data-btn-confirmar disabled>Confirmar reserva</button>
+            <p class="form-status campo--inteiro" data-reserva-status role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="comprovante" data-comprovante hidden role="status" aria-live="polite">
+            <p class="detalhes-categoria" style="margin:0;">Reserva confirmada</p>
+            <p class="comprovante-codigo" data-comp-codigo>P1000-4821</p>
+            <dl class="fatos" style="margin-top:0;margin-bottom:var(--e5);">
+              <dt>Mesa</dt><dd data-comp-mesa></dd>
+              <dt>Quando</dt><dd data-comp-data></dd>
+              <dt>Grupo</dt><dd data-comp-pessoas></dd>
+              <dt>Nome</dt><dd data-comp-nome></dd>
+            </dl>
+            <p style="font-size:14px;">Apresente este código na recepção ao chegar. Em modo demonstração, a reserva fica salva apenas no seu navegador.</p>
+            <div class="acoes">
+              <button type="button" class="botao" data-comp-copiar>Copiar código</button>
+              <button type="button" class="botao botao--secundario" data-comp-nova>Fazer outra reserva</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <p class="rodape-marca">Pizza<span class="num">1000</span></p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Endereço</p>
+        <p>Rua da Fornalha Antiga, 1000</p>
+        <p>Vila Brasa, São Paulo – SP</p>
+        <p>CEP 00000-000</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Horários</p>
+        <p>Ter a qui, 18h às 23h</p>
+        <p>Sex a dom, 18h às 00h</p>
+        <p>Segunda: fechado</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p><a data-whats href="https://wa.me/5511900000000">WhatsApp (11) 90000-0000</a></p>
+        <p><a href="mailto:contato@pizza1000.example.com">contato@pizza1000.example.com</a></p>
+        <p><a href="#">Instagram @pizza1000.demo</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Acesso rápido</p>
+        <p><a href="index.html">Página inicial</a></p>
+        <p><a href="admin.html">Painel administrativo</a></p>
+        <p><a href="#">Delivery (ilustrativo)</a></p>
+      </div>
+    </div>
+    <p class="rodape-aviso">Pizza1000 é uma marca fictícia criada exclusivamente para fins de demonstração. © <span data-ano>2026</span></p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="js/api.js"></script>
+<script src="app.js"></script>
+<script src="seletores.js"></script>
+<script src="js/reservas.js"></script>
+</body>
+</html>
