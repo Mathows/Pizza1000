@@ -1,5 +1,5 @@
 window.SITE = {
-  nome: "Pizza1000",
+  nome: "Pizza 1000",
 
   api: {
     // No desenvolvimento, a API roda em outra porta. Publicada, ela responde no mesmo endereço do site.
@@ -10,12 +10,12 @@ window.SITE = {
 
   whatsapp: {
     numero: "5511900000000",
-    mensagem: "Olá, Pizza1000! Vim pelo site e gostaria de mais informações.",
+    mensagem: "Olá, Pizza 1000! Vim pelo site e gostaria de mais informações.",
   },
 
   contato: {
     email: "contato@pizza1000.example.com",
-    assunto: "Reserva de mesa Pizza1000",
+    assunto: "Reserva de mesa Pizza 1000",
     sucesso: "Reserva confirmada.",
     falha: "Não foi possível enviar a reserva agora. Tente novamente em instantes.",
   },

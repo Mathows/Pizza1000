@@ -176,7 +176,7 @@
           return;
         }
 
-        document.title = `${pizza.sabor} · Pizza1000`;
+        document.title = `${pizza.sabor} · Pizza 1000`;
         imgEl.src = pizza.imagemUrl;
         imgEl.alt = `Pizza ${pizza.sabor}`;
         catEl.textContent = pizza.categoria;
@@ -198,7 +198,7 @@
 
         if (whatsEl && window.SITE?.whatsapp) {
           const num = String(window.SITE.whatsapp.numero).replace(/\D/g, "");
-          const msg = `Olá, Pizza1000! Vim pelo site e gostaria de saber mais sobre a pizza ${pizza.sabor}.`;
+          const msg = `Olá, Pizza 1000! Vim pelo site e gostaria de saber mais sobre a pizza ${pizza.sabor}.`;
           whatsEl.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
         }
 
