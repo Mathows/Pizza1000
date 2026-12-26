@@ -5,7 +5,7 @@ Data: 2026-12-23 · Ambiente: preview local `http://localhost:4173` (`USE_MOCK =
 ## Verificação automática (regras `site-cinematografico` v3)
 - **Técnico:** `ok` (0 erros, 0 avisos).
 - **Direção anti-IA:** `ok` (0 erros, 0 avisos — zero `backdrop-filter`, zero `transition: all`, zero `animation: infinite`, zero cores fora de `:root`, zero emojis, zero exclamações no texto visível, zero palavras proibidas).
-- **Mídia:** 144 frames desktop (`6,06 MB` / `6,35 MB` decimais) + 144 frames mobile (`2,99 MB` / `3,13 MB` decimais, abaixo do limite de 12 MB). Peso total da pasta `frontend/` incluindo o MP4 original: `17,64 MB`.
+- **Mídia:** 144 frames desktop (`6,06 MB` / `6,35 MB` decimais) + 144 frames mobile (`2,99 MB` / `3,13 MB` decimais, abaixo do limite de 12 MB). Peso total da pasta `src/Pizza1000.Web/wwwroot/` incluindo o MP4 original: `17,64 MB`.
 
 ## Cobertura testada em execução real (exit code `0`)
 | Fluxo | Resultado | Evidência |
@@ -21,7 +21,7 @@ Data: 2026-12-23 · Ambiente: preview local `http://localhost:4173` (`USE_MOCK =
 
 ## Achados corrigidos nesta rodada
 1. **Quebra de texto em "Mesa 01" (`reservas.html`):** ajustado `.mesas-grade` para 2 colunas amplas no desktop com `white-space: nowrap` em `.mesa-numero` e `.mesa-status`.
-2. **404 em `favicon.ico`:** copiado `wwwroot/favicon.ico` para `frontend/favicon.ico`.
+2. **404 em `favicon.ico`:** copiado `wwwroot/favicon.ico` para `src/Pizza1000.Web/wwwroot/favicon.ico`.
 3. **Botão nativo de upload (`admin.html`):** estilizado `::file-selector-button` no tema escuro/âmbar.
 
 ## Limitações não testadas (dependem do back-end C# / SQL Server)

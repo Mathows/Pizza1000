@@ -3,7 +3,7 @@
 > **Aviso de demonstração:** Pizza1000 é uma marca 100% fictícia criada exclusivamente para estudo e portfólio. Endereço, telefone, e-mail, redes sociais e depoimentos são ilustrativos.
 
 ## Objetivo
-Entregar um front-end completo e desacoplado em HTML5, CSS3 e JavaScript puro (Vanilla JS) para a **Pizza1000**, pronto para rodar localmente com dados mock (`USE_MOCK = true`) e pronto para consumir uma Web API em ASP.NET Core (C#) + SQL Server via `fetch` (`USE_MOCK = false` em `frontend/js/api.js`).
+Entregar um front-end completo e desacoplado em HTML5, CSS3 e JavaScript puro (Vanilla JS) para a **Pizza1000**, pronto para rodar localmente com dados mock (`USE_MOCK = true`) e pronto para consumir uma Web API em ASP.NET Core (C#) + SQL Server via `fetch` (`USE_MOCK = false` em `src/Pizza1000.Web/wwwroot/js/api.js`).
 
 ## Ação principal e secundária
 - **CTA principal:** Reservar mesa (`reservas.html`).
@@ -36,6 +36,6 @@ Entregar um front-end completo e desacoplado em HTML5, CSS3 e JavaScript puro (V
 | Item | Responsável | Impacto |
 |---|---|---|
 | Implementar endpoints REST de `/api/pizzas`, `/api/mesas/disponiveis` e `/api/reservas` | Desenvolvedor | Necessário para mudar `USE_MOCK = false` |
-| Configurar CORS (se front-end rodar em origem separada) ou servir `frontend/` em `wwwroot/` | Desenvolvedor | Comunicação `fetch` no navegador |
+| Configurar CORS (se front-end rodar em origem separada) ou servir `src/Pizza1000.Web/wwwroot/` em `wwwroot/` | Desenvolvedor | Comunicação `fetch` no navegador |
 | Adicionar autenticação no `/admin.html` e endpoints de escrita em produção | Desenvolvedor | Segurança antes de publicar fora de localhost |
 | Remover/substituir aviso de marca fictícia caso evolua para cliente real | Desenvolvedor | Conformidade de conteúdo |

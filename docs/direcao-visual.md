@@ -8,7 +8,7 @@
 5. **Momento:** Filme contínuo conduzido pela rolagem na abertura + mapa interativo de mesas por ambiente.
 6. **Assinatura:** Forno a lenha a 450 °C e o `1000` da marca em dourado âmbar.
 
-## Tokens de cor (`:root` em `frontend/estilo.css`)
+## Tokens de cor (`:root` em `src/Pizza1000.Web/wwwroot/estilo.css`)
 Todas as cores passam por variáveis em `:root` (zero cores literais soltas nas regras):
 
 - `--fundo: #0b0b0c` · `--superficie: #141416` · `--superficie-2: #1c1c20`

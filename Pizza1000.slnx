@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pizza1000.Api/Pizza1000.Api.csproj" />
+    <Project Path="src/Pizza1000.Core/Pizza1000.Core.csproj" />
+    <Project Path="src/Pizza1000.Web/Pizza1000.Web.csproj" />
+  </Folder>
+</Solution>
