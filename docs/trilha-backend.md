@@ -2,7 +2,7 @@
 
 Cada aula termina com algo que roda e vira um commit. O contrato completo está em [entrega-site.md](entrega-site.md).
 
-- [ ] **1. Entidade e regra de preço (Core).** Classe `Pizza`, `decimal` para dinheiro, validação no construtor.
+- [x] **1. Entidade e regra de preço (Core).** Classe `Pizza`, `decimal` para dinheiro, validação no construtor.
 - [ ] **2. Primeiros endpoints (Api).** `GET /api/pizzas` e `GET /api/pizzas/{id}` com lista em memória, DTOs, `200` e `404`.
 - [ ] **3. Banco de dados.** EF Core, `DbContext`, SQL Server, migration e as 7 pizzas iniciais.
 - [ ] **4. Injeção de dependência.** Interface no Core, implementação na Api, `async/await`.
