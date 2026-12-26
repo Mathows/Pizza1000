@@ -1,0 +1,34 @@
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?defina no arquivo .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on: [web, api]
+
+  web:
+    build: { context: ., dockerfile: src/Pizza1000.Web/Dockerfile }
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+
+  api:
+    build: { context: ., dockerfile: src/Pizza1000.Api/Dockerfile }
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      Banco: Sqlite
+      ConnectionStrings__DefaultConnection: Data Source=/dados/pizza1000.db
+      PastaDeFotos: /dados/fotos
+      Admin__Usuario: ${ADMIN_USUARIO:?defina no arquivo .env}
+      Admin__Senha: ${ADMIN_SENHA:?defina no arquivo .env}
+    volumes:
+      - dados:/dados
+
+volumes:
+  caddy:
+  dados:

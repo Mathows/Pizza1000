@@ -1,0 +1,8 @@
+# Recebe todo o tráfego, cuida do HTTPS e separa o site da API
+{$SITE_DOMAIN} {
+	encode zstd gzip
+
+	@api path /api/* /imagem/*
+	reverse_proxy @api api:8080
+	reverse_proxy web:8080
+}

@@ -1,0 +1,6 @@
+**/bin
+**/obj
+**/fotos-enviadas
+**/*.db
+.git
+.env

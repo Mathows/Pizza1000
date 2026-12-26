@@ -1,6 +1,13 @@
 window.SITE = {
   nome: "Pizza1000",
 
+  api: {
+    // No desenvolvimento, a API roda em outra porta. Publicada, ela responde no mesmo endereço do site.
+    url: location.port === "7100" ? "https://localhost:7244/api" : "/api",
+    // No GitHub Pages não há API: o site usa dados de demonstração salvos no navegador.
+    demonstracao: location.hostname.endsWith(".github.io"),
+  },
+
   whatsapp: {
     numero: "5511900000000",
     mensagem: "Olá, Pizza1000! Vim pelo site e gostaria de mais informações.",

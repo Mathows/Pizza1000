@@ -13,7 +13,7 @@
   if (badgeApi) {
     badgeApi.textContent = api.USE_MOCK
       ? "Modo demonstração (dados mock locais)"
-      : `Conectado à API · ${api.API_BASE_URL}`;
+      : "Conectado à API";
   }
 
   // Tabs
@@ -263,8 +263,9 @@
           try {
             await api.cancelarReserva(r.id);
             await carregarReservas();
-          } catch {
+          } catch (err) {
             btn.disabled = false;
+            btn.textContent = err.message || "Não foi possível cancelar";
           }
         });
         listaResEl.append(li);
@@ -274,6 +275,54 @@
     }
   }
 
-  carregarPizzas();
-  carregarReservas();
+  // ── Login ──────────────────────────────────────────────────────────────
+  const loginEl = document.querySelector("[data-admin-login]");
+  const conteudoEl = document.querySelector("[data-admin-conteudo]");
+  const formLogin = document.querySelector("[data-form-login]");
+  const statusLogin = document.querySelector("[data-login-status]");
+  const btnSair = document.querySelector("[data-sair]");
+
+  function mostrarPainel(logado) {
+    loginEl.hidden = logado;
+    conteudoEl.hidden = !logado;
+    if (logado) {
+      carregarPizzas();
+      carregarReservas();
+    }
+  }
+
+  function setStatusLogin(msg, tipo = "") {
+    statusLogin.textContent = msg;
+    statusLogin.className = `form-status campo--inteiro ${tipo}`;
+  }
+
+  formLogin.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    setStatusLogin("Entrando...");
+    try {
+      await api.entrar(formLogin.elements.usuario.value.trim(), formLogin.elements.senha.value);
+      formLogin.reset();
+      setStatusLogin("");
+      mostrarPainel(true);
+    } catch (err) {
+      setStatusLogin(err.message, "falha");
+    }
+  });
+
+  btnSair.hidden = api.USE_MOCK;
+  btnSair.addEventListener("click", async () => {
+    try {
+      await api.sair();
+      mostrarPainel(false);
+    } catch (err) {
+      setStatusPizza(err.message, "falha");
+    }
+  });
+
+  api.sessaoAtual()
+    .then((sessao) => mostrarPainel(Boolean(sessao)))
+    .catch((err) => {
+      mostrarPainel(false);
+      setStatusLogin(err.message, "falha");
+    });
 })();

@@ -42,12 +42,31 @@
     </div>
   </section>
 
-  <section class="secao">
+  <section class="secao" data-admin-login hidden>
+    <div class="contem">
+      <form class="admin-form" style="max-width:440px;" data-form-login>
+        <h3>Entrar no painel</h3>
+        <div class="campo campo--inteiro">
+          <label for="login-usuario">Usuário</label>
+          <input id="login-usuario" name="usuario" autocomplete="username" required>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" name="senha" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="botao campo--inteiro">Entrar</button>
+        <p class="form-status campo--inteiro" data-login-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="secao" data-admin-conteudo hidden>
     <div class="contem">
       <div class="admin-tabs" role="group" aria-label="Áreas do painel">
         <button type="button" class="filtro-btn" data-admin-tab="pizzas" aria-pressed="true">Cardápio de pizzas</button>
         <button type="button" class="filtro-btn" data-admin-tab="reservas" aria-pressed="false">Reservas e mesas</button>
         <button type="button" class="botao botao--secundario botao--compacto" style="margin-left:auto;" data-reset-mock>Restaurar dados de exemplo</button>
+        <button type="button" class="botao botao--secundario botao--compacto" style="margin-left:auto;" data-sair>Sair</button>
       </div>
 
       <div data-admin-painel="pizzas">

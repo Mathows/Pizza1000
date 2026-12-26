@@ -127,7 +127,7 @@
         renderizar();
       })
       .catch(() => {
-        listaEl.innerHTML = `<li class="vazio-estado">Não foi possível carregar o cardápio agora. Confira se a API está ligada ou mantenha USE_MOCK ativo em js/api.js.</li>`;
+        listaEl.innerHTML = `<li class="vazio-estado">Não foi possível carregar o cardápio agora. Tente novamente em instantes.</li>`;
       });
   }
 

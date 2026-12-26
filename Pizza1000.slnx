@@ -4,4 +4,8 @@
     <Project Path="src/Pizza1000.Core/Pizza1000.Core.csproj" />
     <Project Path="src/Pizza1000.Web/Pizza1000.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pizza1000.Api.Tests/Pizza1000.Api.Tests.csproj" />
+    <Project Path="tests/Pizza1000.Core.Tests/Pizza1000.Core.Tests.csproj" />
+  </Folder>
 </Solution>

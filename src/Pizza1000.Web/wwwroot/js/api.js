@@ -1,9 +1,7 @@
 /*
  * Pizza1000 · Serviço centralizado de comunicação com a Web API (ASP.NET Core / C# + SQL Server)
  *
- * Para plugar no back-end real:
- * 1. Confira se API_BASE_URL aponta para o Pizza1000.Api (porta em Properties/launchSettings.json).
- * 2. Altere USE_MOCK para false.
+ * O endereço da API e o modo de demonstração (USE_MOCK) são definidos em config.js.
  *
  * Endpoints esperados:
  *   GET    /api/pizzas
@@ -15,10 +13,13 @@
  *   POST   /api/reservas            (retorna { id, codigoReserva, ... })
  *   GET    /api/reservas?data=YYYY-MM-DD
  *   PATCH  /api/reservas/{id}/cancelar
+ *   GET    /api/sessao              (quem está logado no painel)
+ *   POST   /api/sessao              (entrar)
+ *   DELETE /api/sessao              (sair)
  */
 (() => {
-  const API_BASE_URL = "https://localhost:7244/api";
-  const USE_MOCK = true;
+  const API_BASE_URL = window.SITE.api.url;
+  const USE_MOCK = window.SITE.api.demonstracao;
 
   const STORAGE_KEYS = {
     pizzas: "pizza1000_mock_pizzas_v2",
@@ -342,20 +343,28 @@
 
   async function request(path, options = {}) {
     const url = `${API_BASE_URL.replace(/\/$/, "")}${path}`;
-    const res = await fetch(url, {
-      ...options,
-      headers: {
-        Accept: "application/json",
-        ...(options.headers || {}),
-      },
-    });
+    let res;
+    try {
+      res = await fetch(url, {
+        ...options,
+        credentials: "include",
+        headers: {
+          Accept: "application/json",
+          ...(options.headers || {}),
+        },
+      });
+    } catch {
+      throw new Error("Não foi possível falar com o servidor. Tente novamente em instantes.");
+    }
     if (!res.ok) {
       let detail = `Erro ${res.status}`;
       try {
         const json = await res.json();
         detail = json.message || json.title || json.erro || detail;
       } catch {}
-      throw new Error(detail);
+      const erro = new Error(detail);
+      erro.status = res.status;
+      throw erro;
     }
     if (res.status === 204) return null;
     return res.json();
@@ -634,6 +643,29 @@
     return res ? normalizeReserva(res) : { id: numId, status: "Cancelada" };
   }
 
+  // ── API: Sessão do painel ────────────────────────────────────────────────
+  async function sessaoAtual() {
+    if (USE_MOCK) return { usuario: "demonstração" };
+    try {
+      return await request("/sessao");
+    } catch (err) {
+      if (err.status === 401) return null;
+      throw err;
+    }
+  }
+
+  async function entrar(usuario, senha) {
+    return request("/sessao", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usuario, senha }),
+    });
+  }
+
+  async function sair() {
+    await request("/sessao", { method: "DELETE" });
+  }
+
   function resetarMock() {
     if (!USE_MOCK) return;
     salvarStorage(STORAGE_KEYS.pizzas, INITIAL_PIZZAS);
@@ -654,6 +686,9 @@
     criarReserva,
     getReservas,
     cancelarReserva,
+    sessaoAtual,
+    entrar,
+    sair,
     resetarMock,
     calcularPrecos,
     resolvePizzaImage,

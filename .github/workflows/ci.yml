@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test Pizza1000.slnx
+
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      SITE_DOMAIN: localhost
+      ADMIN_USUARIO: admin
+      ADMIN_SENHA: somente-para-o-ci
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach
+      - name: Conferir site e API pelo proxy
+        run: |
+          curl --insecure --fail --silent --show-error --retry 20 --retry-delay 2 --retry-all-errors https://localhost/api/pizzas | grep "Marguerita da Fornalha"
+          curl --insecure --fail --silent --show-error https://localhost/reservas.html | grep "Confirmar reserva"
+      - if: failure()
+        run: docker compose logs
