@@ -64,6 +64,5 @@ Não precisam de SQL Server: usam um banco SQLite temporário.
 
 - [Contrato da API](docs/entrega-site.md)
 - [Como publicar](docs/publicacao.md)
-- [Guia de estudo do back-end](docs/trilha-backend.md)
 
 Pizza1000 é uma marca fictícia. Endereço, contatos e depoimentos são ilustrativos.
