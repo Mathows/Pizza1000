@@ -4,6 +4,8 @@
 
 Site de uma pizzaria artesanal fictícia, com cardápio, reserva de mesas em um mapa do salão e painel administrativo. Projeto de estudo e portfólio em ASP.NET Core.
 
+**[Ver a demonstração](https://mathows.github.io/Pizza1000/)**: só o site, com dados fictícios salvos no seu navegador. A API e o banco estão neste repositório e rodam localmente ou com Docker.
+
 ![Página inicial](docs/imagens/inicio.webp)
 
 | Cardápio | Reservas | Painel |
